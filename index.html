@@ -1,0 +1,875 @@
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Lisbon 2026">
+<meta name="theme-color" content="#C9412B">
+<title>Lisbon Reiseplan 2026</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+.w{font-family:var(--font-sans);color:var(--color-text-primary);padding-bottom:3rem}
+.cover{position:relative;height:240px;border-radius:var(--border-radius-lg);overflow:hidden;margin-bottom:14px}
+.cover img{width:100%;height:100%;object-fit:cover;display:block}
+.cover-ov{position:absolute;inset:0;background:linear-gradient(to bottom,rgba(0,0,0,0.05) 0%,rgba(0,0,0,0.72) 100%);display:flex;flex-direction:column;justify-content:flex-end;padding:16px}
+.cover-title{font-size:24px;font-weight:500;color:#fff;line-height:1.2}
+.cover-sub{font-size:13px;color:rgba(255,255,255,0.8);margin-top:4px}
+.ctags{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.ctag{padding:3px 9px;border-radius:var(--border-radius-md);font-size:11px;font-weight:500;background:rgba(255,255,255,0.18);color:#fff}
+.tabwrap{overflow-x:auto;-webkit-overflow-scrolling:touch;border-bottom:0.5px solid var(--color-border-tertiary);margin-bottom:18px}
+.tabs{display:flex;white-space:nowrap;min-width:max-content}
+.tab{padding:10px 14px;font-size:13px;cursor:pointer;background:none;border:none;border-bottom:2px solid transparent;color:var(--color-text-secondary);font-family:var(--font-sans)}
+.tab.on{color:var(--color-text-primary);font-weight:500;border-bottom-color:#C9412B}
+.sec{display:none}.sec.on{display:block}
+.stitle{font-size:15px;font-weight:500;margin-bottom:12px}
+.cbanner{position:relative;height:170px;border-radius:var(--border-radius-lg);overflow:hidden;margin-bottom:18px}
+.cbanner img{width:100%;height:100%;object-fit:cover;display:block}
+.cbanner-ov{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;padding:14px}
+.cbanner-title{font-size:20px;font-weight:500;color:#fff}
+.cbanner-sub{font-size:12px;color:rgba(255,255,255,0.78);margin-top:3px}
+.img-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:18px}
+.ig{position:relative;height:100px;border-radius:var(--border-radius-md);overflow:hidden;background:var(--color-background-secondary)}
+.ig img{width:100%;height:100%;object-fit:cover;display:block}
+.ig-lbl{position:absolute;bottom:0;left:0;right:0;padding:5px 8px;background:linear-gradient(transparent,rgba(0,0,0,0.65));font-size:10px;font-weight:500;color:#fff}
+.fgrid{display:grid;grid-template-columns:1fr;gap:10px;margin-bottom:14px}
+.fc{border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:13px;background:var(--color-background-primary)}
+.fm{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;gap:6px;flex-wrap:wrap}
+.fn{font-size:12px;color:var(--color-text-secondary)}
+.fbadge{font-size:10px;padding:2px 8px;border-radius:var(--border-radius-md);font-weight:500}
+.fr{display:flex;align-items:center;gap:8px}
+.fp{text-align:center;min-width:52px}
+.ft{font-size:17px;font-weight:500}
+.fport{font-size:11px;color:var(--color-text-secondary);margin-top:1px}
+.fl{flex:1;position:relative;border-top:1px solid var(--color-border-secondary)}
+.fd{position:absolute;top:-9px;left:50%;transform:translateX(-50%);font-size:10px;color:var(--color-text-secondary);background:var(--color-background-primary);padding:0 4px;white-space:nowrap}
+.fnote{font-size:11px;color:var(--color-text-secondary);margin-top:8px;border-top:0.5px solid var(--color-border-tertiary);padding-top:7px}
+.warn{background:var(--color-background-warning);border:0.5px solid var(--color-border-warning);border-radius:var(--border-radius-md);padding:11px 13px;font-size:13px;color:var(--color-text-warning);margin-bottom:16px;line-height:1.6}
+.hgrid{display:grid;grid-template-columns:1fr;gap:9px;margin-bottom:18px}
+.hcard{border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);overflow:hidden;background:var(--color-background-primary)}
+.hcard-body{padding:12px}
+.hcity{display:inline-block;padding:2px 9px;border-radius:var(--border-radius-md);font-size:11px;font-weight:500;margin-bottom:7px}
+.hname{font-size:14px;font-weight:500}
+.hdates{font-size:12px;color:var(--color-text-secondary);margin-top:3px}
+.ovt-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg)}
+.ovt{width:100%;border-collapse:collapse;font-size:12px;min-width:460px}
+.ovt th{text-align:left;padding:8px 10px;background:var(--color-background-secondary);font-size:11px;font-weight:500;color:var(--color-text-secondary);border-bottom:1px solid var(--color-border-secondary)}
+.ovt td{padding:7px 10px;border-bottom:0.5px solid var(--color-border-tertiary);line-height:1.4;vertical-align:middle}
+.ovt tr:last-child td{border-bottom:none}
+.day-lbl{display:flex;align-items:center;gap:8px;padding:14px 0 7px;flex-wrap:wrap}
+.day-lbl-n{font-size:11px;font-weight:500;padding:3px 10px;border-radius:999px;flex-shrink:0}
+.day-lbl-t{font-size:15px;font-weight:500;flex:1}
+.day-lbl-d{font-size:11px;color:var(--color-text-secondary);white-space:nowrap}
+.dc{border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);margin-bottom:16px;overflow:hidden;background:var(--color-background-primary)}
+.dimg{position:relative;height:145px;overflow:hidden}
+.dimg img{width:100%;height:100%;object-fit:cover;display:block}
+.dimg-ov{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;padding:12px}
+.dnum-pill{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:999px;background:rgba(255,255,255,0.22);margin-bottom:5px;width:fit-content}
+.dnum-n{font-size:12px;font-weight:500;color:#fff}
+.dnum-d{font-size:11px;color:rgba(255,255,255,0.85)}
+.dimg-title{font-size:15px;font-weight:500;color:#fff;line-height:1.3}
+.dimg-sub{font-size:11px;color:rgba(255,255,255,0.78);margin-top:2px}
+.db{padding:12px 14px}
+.tr2{display:grid;grid-template-columns:58px 1fr;gap:8px;padding:7px 0;border-bottom:0.5px solid var(--color-border-tertiary);align-items:start}
+.tr2:last-child{border-bottom:none}
+.tt{font-size:11px;font-weight:500;color:var(--color-text-secondary);padding-top:3px;display:flex;align-items:center;gap:4px}
+.dot{width:6px;height:6px;border-radius:50%;background:#C9412B;flex-shrink:0}
+.tc{font-size:13px;line-height:1.5}
+.tc strong{font-weight:500}
+.tn{font-size:11px;color:var(--color-text-secondary);margin-top:2px;line-height:1.4}
+.chip{display:inline-block;background:var(--color-background-secondary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-md);padding:1px 6px;font-size:10px;color:var(--color-text-secondary);margin-top:3px}
+.ml{display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;background:var(--color-background-info);border-radius:50%;margin-left:5px;text-decoration:none;vertical-align:middle;flex-shrink:0}
+.extras{border-top:0.5px solid var(--color-border-tertiary)}
+.ec{padding:11px 14px;border-bottom:0.5px solid var(--color-border-tertiary)}
+.ec:last-child{border-bottom:none}
+.etitle{font-size:10px;font-weight:500;color:var(--color-text-secondary);letter-spacing:0.5px;text-transform:uppercase;margin-bottom:7px}
+.ei{font-size:12px;line-height:1.5;padding:4px 0;border-bottom:0.5px solid var(--color-border-tertiary)}
+.ei:last-child{border-bottom:none}
+.ei strong{font-weight:500}
+.hks{display:flex;gap:10px;padding:10px 0;border-bottom:0.5px solid var(--color-border-tertiary)}
+.hks:last-child{border-bottom:none}
+.hkn{width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:500;flex-shrink:0;margin-top:1px}
+.hkt{font-size:13px;font-weight:500;margin-bottom:3px;line-height:1.3;display:flex;align-items:center;gap:4px;flex-wrap:wrap}
+.hkd{font-size:12px;color:var(--color-text-secondary);line-height:1.6}
+.hkd strong{color:var(--color-text-primary);font-weight:500}
+.atsec{margin-bottom:20px}
+.athead{display:inline-block;padding:3px 11px;border-radius:var(--border-radius-md);font-size:12px;font-weight:500;margin-bottom:10px}
+.acard{border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-md);padding:10px 12px;margin-bottom:7px;background:var(--color-background-primary)}
+.aname{font-size:13px;font-weight:500;display:flex;align-items:center;gap:4px}
+.aen{font-size:12px;color:var(--color-text-secondary);margin-top:1px}
+.ajrow{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-top:6px;padding-top:6px;border-top:0.5px solid var(--color-border-tertiary)}
+.ajp{font-size:13px;color:var(--color-text-secondary);font-style:italic}
+.aaddr{font-size:11px;color:var(--color-text-secondary);text-align:right;line-height:1.3}
+.trt-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);margin-bottom:20px}
+.trt{width:100%;border-collapse:collapse;font-size:12px;min-width:400px}
+.trt th{text-align:left;padding:8px 10px;background:var(--color-background-secondary);font-size:11px;font-weight:500;color:var(--color-text-secondary);border-bottom:1px solid var(--color-border-secondary)}
+.trt td{padding:8px 10px;border-bottom:0.5px solid var(--color-border-tertiary)}
+.trt tr:last-child td{border-bottom:none}
+.hrow{background:var(--color-background-warning)}
+.pack-cat{padding:9px 12px;font-size:10px;font-weight:500;color:var(--color-text-secondary);letter-spacing:0.5px;text-transform:uppercase;background:var(--color-background-secondary);border-bottom:0.5px solid var(--color-border-tertiary)}
+.pack-item{display:flex;align-items:center;gap:10px;padding:9px 12px;border-bottom:0.5px solid var(--color-border-tertiary);cursor:pointer;user-select:none}
+.pack-item:last-child{border-bottom:none}
+.pack-cb{width:20px;height:20px;border-radius:50%;border:1.5px solid var(--color-border-secondary);display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:background 0.15s}
+.pack-cb.done{background:#1D9E75;border-color:#1D9E75}
+.pack-cb svg{display:none}
+.pack-cb.done svg{display:block}
+.pack-text{font-size:13px;line-height:1.4;flex:1}
+.pack-text.done{color:var(--color-text-secondary);text-decoration:line-through}
+.pack-prog{display:flex;align-items:center;gap:8px;padding:10px 12px;border-bottom:0.5px solid var(--color-border-tertiary);background:var(--color-background-secondary)}
+.pack-bar-bg{flex:1;height:5px;background:var(--color-border-tertiary);border-radius:999px;overflow:hidden}
+.pack-bar-fill{height:100%;background:#1D9E75;border-radius:999px;transition:width 0.2s}
+.phrase-row{display:grid;grid-template-columns:1fr 1fr 1fr;border-bottom:0.5px solid var(--color-border-tertiary)}
+.phrase-row:last-child{border-bottom:none}
+.phrase-row div{padding:8px 10px;font-size:12px;line-height:1.4}
+.phrase-row div:nth-child(2){font-size:14px}
+.phrase-row div:nth-child(3){color:var(--color-text-secondary);font-style:italic}
+.fdcat{margin-bottom:18px}
+.fdcat-h{display:flex;align-items:center;gap:8px;margin-bottom:9px;padding:6px 11px;border-radius:var(--border-radius-md);font-size:13px;font-weight:500}
+.fdcard{border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:11px 13px;margin-bottom:8px;background:var(--color-background-primary)}
+.fdtop{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;margin-bottom:5px}
+.fdname{font-size:14px;font-weight:500;line-height:1.3}
+.fdtag{font-size:10px;padding:2px 7px;border-radius:var(--border-radius-md);font-weight:500;flex-shrink:0;white-space:nowrap}
+.fddesc{font-size:12px;color:var(--color-text-secondary);line-height:1.5;margin-top:4px}
+.fdlinks{display:flex;gap:8px;margin-top:8px;padding-top:8px;border-top:0.5px solid var(--color-border-tertiary);flex-wrap:wrap}
+.fdlink{display:inline-flex;align-items:center;gap:4px;font-size:11px;padding:3px 9px;border-radius:var(--border-radius-md);background:var(--color-background-secondary);color:var(--color-text-secondary);text-decoration:none;border:0.5px solid var(--color-border-tertiary)}
+.fdlink-maps{background:var(--color-background-info);color:var(--color-text-info);border-color:transparent}
+.fdarea{font-size:10px;color:var(--color-text-secondary);margin-top:2px}
+.bk{border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:11px 13px;margin-bottom:8px;background:var(--color-background-primary);display:flex;gap:10px;align-items:flex-start}
+.bk-num{width:22px;height:22px;border-radius:50%;background:#C9412B;color:#fff;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:500;flex-shrink:0;margin-top:1px}
+.bk-body{flex:1;min-width:0}
+.bk-name{font-size:13px;font-weight:500;line-height:1.3;display:flex;align-items:center;gap:5px;flex-wrap:wrap}
+.bk-meta{font-size:11px;color:var(--color-text-secondary);margin-top:3px;line-height:1.5}
+.bk-link{display:inline-flex;align-items:center;gap:3px;font-size:11px;padding:2px 8px;border-radius:var(--border-radius-md);background:var(--color-background-info);color:var(--color-text-info);text-decoration:none;margin-top:5px;font-weight:500}
+.bk-pri{display:inline-block;padding:1px 6px;border-radius:var(--border-radius-md);font-size:10px;font-weight:500;background:#FCEBEB;color:#A32D2D;margin-left:4px}
+</style>
+
+<div class="w">
+
+<div class="cover">
+  <img src="https://images.unsplash.com/photo-1555881400-74d7acaacd8b?q=80&w=1170&auto=format&fit=crop" alt="Lisbon">
+  <div class="cover-ov">
+    <div class="cover-title">Lisbon 2026</div>
+    <div class="cover-sub">02.–06. November 2026</div>
+    <div class="ctags">
+      <span class="ctag">Baixa &amp; Chiado</span>
+      <span class="ctag">Alfama</span>
+      <span class="ctag">Belém</span>
+      <span class="ctag">Sintra</span>
+    </div>
+  </div>
+</div>
+
+<div class="tabwrap">
+  <div class="tabs" id="tabbar">
+    <button class="tab on" data-t="ov">Überblick</button>
+    <button class="tab" data-t="lx">Lisbon</button>
+    <button class="tab" data-t="si">Sintra</button>
+    <button class="tab" data-t="food">Food</button>
+    <button class="tab" data-t="tr">Transport</button>
+  </div>
+</div>
+
+<!-- ÜBERBLICK -->
+<div class="sec on" id="s-ov">
+  <div class="stitle">Flüge</div>
+  <div class="fgrid">
+    <div class="fc">
+      <div class="fm"><span class="fn">Mo 02.11 · Hinflug</span><span class="fbadge" style="background:#FCE5D8;color:#B5460F">Economy</span></div>
+      <div class="fr"><div class="fp"><div class="ft">06:00</div><div class="fport">BRU</div></div><div class="fl"><span class="fd">~3h 00m</span></div><div class="fp"><div class="ft">~08:00</div><div class="fport">LIS T1</div></div></div>
+      <div class="fnote">Direktflug · Lisbon ist 1 Std. zurück (CET → WET)</div>
+    </div>
+    <div class="fc">
+      <div class="fm"><span class="fn">Fr 06.11 · Rückflug</span><span class="fbadge" style="background:#FCE5D8;color:#B5460F">Economy</span></div>
+      <div class="fr"><div class="fp"><div class="ft">07:05</div><div class="fport">LIS T1</div></div><div class="fl"><span class="fd">~3h 00m</span></div><div class="fp"><div class="ft">~11:00</div><div class="fport">BRU</div></div></div>
+      <div class="fnote">Check-in Schluss: <strong style="font-weight:500">06:35 Uhr</strong> · Boarding ~06:35</div>
+    </div>
+  </div>
+  <div class="warn"><strong style="font-weight:500">Rückflug:</strong> Sehr früher Abflug! Hotel Check-out 04:30 Uhr, Uber/Taxi zum Flughafen ~15 Min, am Terminal 1 sein bis 05:30 Uhr. Metro fährt um diese Zeit noch nicht.</div>
+  <div class="stitle">Hotel</div>
+  <div class="hgrid">
+    <div class="hcard"><div class="hcard-body"><div class="hcity" style="background:#FCE5D8;color:#B5460F">Lisbon</div><div style="display:flex;align-items:center;justify-content:space-between;gap:8px"><div class="hname">Nicola Rossio Hotel</div><a href="https://www.google.com/maps/search/?api=1&query=Nicola+Rossio+Hotel+Lisbon" target="_blank" class="ml" title="Google Maps"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#185FA5" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></a></div><div class="hdates">4 Nächte · 02.–06. November · Rua 1º de Dezembro · neben Café Nicola</div></div></div>
+  </div>
+  <div class="stitle">Reiseverlauf</div>
+  <div class="ovt-wrap">
+    <table class="ovt">
+      <thead><tr><th style="width:58px">Datum</th><th>Programm</th></tr></thead>
+      <tbody>
+        <tr style="background:#FCE5D833"><td style="color:var(--color-text-secondary)">Mo 02.11</td><td><span style="background:#FCE5D8;color:#B5460F;padding:1px 6px;border-radius:4px;font-size:10px;margin-right:6px">Tag 1</span>Ankunft 08:00 → Baixa → Chiado → Time Out → Carmo</td></tr>
+        <tr style="background:#FCE5D833"><td style="color:var(--color-text-secondary)">Di 03.11</td><td><span style="background:#FCE5D8;color:#B5460F;padding:1px 6px;border-radius:4px;font-size:10px;margin-right:6px">Tag 2</span>Sé → Castelo São Jorge → Alfama → Tram 28 → Fado-Abend</td></tr>
+        <tr style="background:#FCE5D833"><td style="color:var(--color-text-secondary)">Mi 04.11</td><td><span style="background:#FCE5D8;color:#B5460F;padding:1px 6px;border-radius:4px;font-size:10px;margin-right:6px">Tag 3</span>Belém: Jerónimos → Pastéis → Torre → MAAT → LX Factory</td></tr>
+        <tr style="background:#DCEAD533"><td style="color:var(--color-text-secondary)">Do 05.11</td><td><span style="background:#DCEAD5;color:#2F5022;padding:1px 6px;border-radius:4px;font-size:10px;margin-right:6px">Sintra</span>Pena Palace → Castelo Mouros → Quinta da Regaleira</td></tr>
+        <tr><td style="color:var(--color-text-secondary)">Fr 06.11</td><td><span style="background:#FCEBEB;color:#A32D2D;padding:1px 6px;border-radius:4px;font-size:10px;margin-right:6px">Abflug</span>04:30 Aufstehen → Uber → LIS → Abflug 07:05</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="warn" style="margin-top:16px"><strong style="font-weight:500">November-Wetter:</strong> 12–18°C tagsüber, Sonnenuntergang ~17:30 Uhr, regnerischster Monat (~128 mm). Layers + Regenjacke + Schirm einpacken!</div>
+
+  <div class="stitle" style="margin-top:8px">⚠️ Unbedingt vorbuchen</div>
+  <div class="bk">
+    <div class="bk-num">1</div>
+    <div class="bk-body">
+      <div class="bk-name">Pena Palace · Sintra <span class="bk-pri">€20</span></div>
+      <div class="bk-meta">Mit Zeitslot! Tag 4 (Do 05.11) – Slot 10:00 oder 10:30 ist ideal. Ohne Online-Ticket lange Schlangen + Pflicht-Slot oft ausverkauft.</div>
+      <a href="https://www.parquesdesintra.pt/en/parks-monuments/park-and-national-palace-of-pena/buy-ticket/" target="_blank" class="bk-link">→ parquesdesintra.pt</a>
+    </div>
+  </div>
+  <div class="bk">
+    <div class="bk-num">2</div>
+    <div class="bk-body">
+      <div class="bk-name">Castelo de São Jorge <span class="bk-pri">€15</span></div>
+      <div class="bk-meta">Tag 2 (Di 03.11). Spart ~30 Min Schlange am Eingang.</div>
+      <a href="https://castelodesaojorge.pt" target="_blank" class="bk-link">→ castelodesaojorge.pt</a>
+    </div>
+  </div>
+  <div class="bk">
+    <div class="bk-num">3</div>
+    <div class="bk-body">
+      <div class="bk-name">Mosteiro dos Jerónimos <span class="bk-pri">€18</span></div>
+      <div class="bk-meta">Tag 3 (Mi 04.11). UNESCO-Welterbe. Mo geschlossen. Online sparen + Schlange umgehen.</div>
+      <a href="https://www.mosteirojeronimos.gov.pt" target="_blank" class="bk-link">→ mosteirojeronimos.gov.pt</a>
+    </div>
+  </div>
+  <div class="bk">
+    <div class="bk-num">4</div>
+    <div class="bk-body">
+      <div class="bk-name">Torre de Belém <span class="bk-pri">€8</span></div>
+      <div class="bk-meta">Tag 3 (Mi 04.11). Zeitslot wählen wegen kleiner Treppen + Andrang.</div>
+      <a href="https://www.torrebelem.gov.pt" target="_blank" class="bk-link">→ torrebelem.gov.pt</a>
+    </div>
+  </div>
+  <div class="bk">
+    <div class="bk-num">5</div>
+    <div class="bk-body">
+      <div class="bk-name">Quinta da Regaleira · Sintra <span class="bk-pri">€15</span></div>
+      <div class="bk-meta">Tag 4 (Do 05.11). Online empfohlen, sonst lange Wartezeit am Initiation Well.</div>
+      <a href="https://www.regaleira.pt" target="_blank" class="bk-link">→ regaleira.pt</a>
+    </div>
+  </div>
+  <div class="bk">
+    <div class="bk-num">6</div>
+    <div class="bk-body">
+      <div class="bk-name">Fado-Restaurant Tag 2 (Di-Abend) <span class="bk-pri">~€50/p</span></div>
+      <div class="bk-meta">Mesa de Frades, Clube de Fado oder Sr. Fado de Alfama – mind. 1–2 Tage vorher reservieren (telefonisch oder per Mail). Tasca do Chico nimmt KEINE Reservierungen.</div>
+    </div>
+  </div>
+  <div class="bk">
+    <div class="bk-num">7</div>
+    <div class="bk-body">
+      <div class="bk-name">Belcanto (José Avillez) <span class="bk-pri">€225+/p</span></div>
+      <div class="bk-meta"><strong style="font-weight:500">Optional</strong> – falls 2-Sterne-Erlebnis: 2–4 Wochen vorher reservieren!</div>
+      <a href="https://belcanto.pt" target="_blank" class="bk-link">→ belcanto.pt</a>
+    </div>
+  </div>
+  <div class="warn" style="margin-top:8px;background:#E1F5EE;border-color:#0F6E56;color:#0F6E56"><strong style="font-weight:500">Keine Reservierung möglich:</strong> A Cevicheria, Tasca do Chico, Pastéis de Belém, Manteigaria – einfach früh kommen oder Wartezeit einplanen. <strong style="font-weight:500">Cervejaria Ramiro</strong> nimmt Reservierungen mit €25/Person Deposit (cervejariaramiro.com).</div>
+</div>
+
+<!-- LISBON -->
+<div class="sec" id="s-lx">
+  <div class="cbanner">
+    <img src="https://images.unsplash.com/photo-1513735492246-483525079686?q=80&w=1170&auto=format&fit=crop" alt="Lisbon Tram">
+    <div class="cbanner-ov" style="background:linear-gradient(to bottom,rgba(0,0,0,0.05),rgba(181,70,15,0.78))">
+      <div class="cbanner-title">Lisbon</div>
+      <div class="cbanner-sub">02.–06. November · 4 Nächte · Nicola Rossio Hotel</div>
+    </div>
+  </div>
+  <div class="img-grid">
+    <div class="ig"><img src="https://images.unsplash.com/photo-1682271630116-2fedc81ad13d?q=80&w=1740&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Belém"><div class="ig-lbl">Torre de Belém</div></div>
+    <div class="ig"><img src="https://images.unsplash.com/photo-1762144062291-cdc78f705268?q=80&w=774&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Lisbon Rooftops"><div class="ig-lbl">Alfama Rooftops</div></div>
+    <div class="ig"><img src="https://plus.unsplash.com/premium_photo-1691664005940-be81f9ffd18a?q=80&w=774&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Pastel de Nata"><div class="ig-lbl">Pastéis de Nata</div></div>
+    <div class="ig"><img src="https://images.unsplash.com/photo-1697748525265-7431cba075b6?q=80&w=870&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Tram 28"><div class="ig-lbl">Tram 28 · Gelb</div></div>
+  </div>
+
+  <!-- TAG 1 -->
+  <div class="day-lbl"><span class="day-lbl-n" style="background:#FCE5D8;color:#B5460F">Tag 1</span><span class="day-lbl-t">Ankunft &amp; Baixa</span><span class="day-lbl-d">Mo, 02. November</span></div>
+  <div class="dc">
+    <div class="dimg" style="background:#7A2A0D">
+      <img src="https://images.unsplash.com/photo-1580323956656-26bbb1206e34?q=80&w=1170&auto=format&fit=crop" alt="Praça do Comércio">
+      <div class="dimg-ov" style="background:linear-gradient(transparent 35%,rgba(122,42,13,0.85))">
+        <div class="dnum-pill"><span class="dnum-n">Tag 1</span><span class="dnum-d">Mo 02.11</span></div>
+        <div class="dimg-title">Ankunft &amp; Baixa</div>
+        <div class="dimg-sub">Rossio · Chiado · Time Out · Carmo · Bairro Alto</div>
+      </div>
+    </div>
+    <div class="db">
+      <div class="tr2"><div class="tt"><div class="dot"></div>08:00</div><div class="tc"><strong>Ankunft LIS T1</strong> – Aerobus Linie 1 (€4) oder Metro Vermelha → Verde → Rossio (~35 Min, €1,80). Uber ist auch günstig (~€10).<div class="tn">Viva Viagem Karte am Automaten kaufen + €5–10 aufladen</div></div></div>
+      <div class="tr2"><div class="tt">09:00</div><div class="tc"><strong>Hotel Nicola Rossio</strong><a href="https://www.google.com/maps/search/?api=1&query=Nicola+Rossio+Hotel+Lisbon" target="_blank" class="ml"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#185FA5" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></a> – Koffer abgeben (Check-in erst ab 15:00). Eingang in der Fußgängerstraße Rua 1º de Dezembro.</div></div>
+      <div class="tr2"><div class="tt">09:30</div><div class="tc"><strong>Café Nicola</strong><a href="https://www.google.com/maps/search/?api=1&query=Cafe+Nicola+Rossio+Lisbon" target="_blank" class="ml"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#185FA5" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></a> – Frühstück direkt neben dem Hotel · historisches Kaffeehaus seit 1929 · erster <strong>Bica</strong> (Espresso) + Pastel de Nata</div></div>
+      <div class="tr2"><div class="tt">10:30</div><div class="tc"><strong>Praça do Comércio</strong><a href="https://www.google.com/maps/search/?api=1&query=Praca+do+Comercio+Lisbon" target="_blank" class="ml"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#185FA5" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></a> – größter Platz Europas direkt am Tejo · gelber Bogen Arco da Rua Augusta<div class="tn">Zu Fuß durch Rua Augusta · 10 Min</div></div></div>
+      <div class="tr2"><div class="tt">11:30</div><div class="tc"><strong>Elevador de Santa Justa</strong><a href="https://www.google.com/maps/search/?api=1&query=Elevador+de+Santa+Justa+Lisbon" target="_blank" class="ml"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#185FA5" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></a> – ikonischer Eisen-Aufzug von 1902 · €5,30 hoch &amp; runter · oder Trick: kostenlos hinten rum von Largo do Carmo</div></div>
+      <div class="tr2"><div class="tt">12:00</div><div class="tc"><strong>Convento do Carmo</strong><a href="https://www.google.com/maps/search/?api=1&query=Convento+do+Carmo+Lisbon" target="_blank" class="ml"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#185FA5" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></a> – gotische Klosterruine ohne Dach (1755 Erdbeben) · €7</div></div>
+      <div class="tr2"><div class="tt">13:30</div><div class="tc"><strong>Time Out Market</strong><a href="https://www.google.com/maps/search/?api=1&query=Time+Out+Market+Lisbon" target="_blank" class="ml"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#185FA5" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></a> – Foodhall mit den besten Restaurants Lisbons unter einem Dach<div class="tn">Tram 28 oder Zu Fuß · 10 Min</div></div></div>
+      <div class="tr2"><div class="tt">15:00</div><div class="tc"><strong>Check-in Hotel</strong> + kurze Pause</div></div>
+      <div class="tr2"><div class="tt">17:00</div><div class="tc"><strong>Miradouro de São Pedro de Alcântara</strong><a href="https://www.google.com/maps/search/?api=1&query=Miradouro+de+Sao+Pedro+de+Alcantara+Lisbon" target="_blank" class="ml"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#185FA5" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></a> – Sonnenuntergang um ~17:30 · Blick auf Castelo &amp; Baixa · kostenlos<div class="tn">Elevador da Glória (Standseilbahn) hoch</div></div></div>
+      <div class="tr2"><div class="tt">19:00</div><div class="tc"><strong>Bairro Alto</strong><a href="https://www.google.com/maps/search/?api=1&query=Bairro+Alto+Lisbon" target="_blank" class="ml"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#185FA5" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></a> – Abendessen + Drinks. Optional Pink Street<a href="https://www.google.com/maps/search/?api=1&query=Pink+Street+Cais+do+Sodre+Lisbon" target="_blank" class="ml"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#185FA5" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></a> in Cais do Sodré danach</div></div>
+    </div>
+    <div class="extras">
+      <div class="ec"><div class="etitle">Restaurants</div>
+        <div class="ei"><strong>Pinóquio</strong> – traditionelle portugiesische Meeresfrüchte</div>
+        <div class="ei"><strong>Bonjardim</strong> – berühmte Frango Assado (Brathähnchen)</div>
+        <div class="ei"><strong>A Cevicheria</strong> – Bairro Alto, Octopus an der Decke</div>
+      </div>
+      <div class="ec"><div class="etitle">Todo</div>
+        <div class="ei">Viva Viagem Card kaufen + aufladen (am Flughafen)</div>
+        <div class="ei">Pena Palace Tickets für Tag 4 online buchen!</div>
+        <div class="ei">Bei Fado-Restaurant für Tag 2 reservieren</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAG 2 -->
+  <div class="day-lbl"><span class="day-lbl-n" style="background:#FCE5D8;color:#B5460F">Tag 2</span><span class="day-lbl-t">Alfama, Castelo &amp; Fado</span><span class="day-lbl-d">Di, 03. November</span></div>
+  <div class="dc">
+    <div class="dimg" style="background:#3A1F0E">
+      <img src="https://images.unsplash.com/photo-1625223181444-128aab274266?q=80&w=774&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Alfama">
+      <div class="dimg-ov" style="background:linear-gradient(transparent 35%,rgba(58,31,14,0.88))">
+        <div class="dnum-pill"><span class="dnum-n">Tag 2</span><span class="dnum-d">Di 03.11</span></div>
+        <div class="dimg-title">Alfama, Castelo &amp; Fado</div>
+        <div class="dimg-sub">Sé · São Jorge · Tram 28 · Miradouros · Fado-Nacht</div>
+      </div>
+    </div>
+    <div class="db">
+      <div class="tr2"><div class="tt">09:00</div><div class="tc"><strong>Sé Catedral</strong><a href="https://www.google.com/maps/search/?api=1&query=Se+Cathedral+Lisbon" target="_blank" class="ml"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#185FA5" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></a> – romanische Kathedrale aus dem 12. Jh. · Eintritt frei</div></div>
+      <div class="tr2"><div class="tt">10:00</div><div class="tc"><strong>Tram 28</strong><a href="https://www.google.com/maps/search/?api=1&query=Tram+28+Lisbon" target="_blank" class="ml"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#185FA5" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></a> – ab Sé bergauf nach Graça oder Fuß · ikonische gelbe Bahn<div class="tn">Achtung: Taschendiebe! Wertsachen vorne tragen</div></div></div>
+      <div class="tr2"><div class="tt"><div class="dot"></div>10:30</div><div class="tc"><strong>Castelo de São Jorge</strong><a href="https://www.google.com/maps/search/?api=1&query=Castelo+de+Sao+Jorge+Lisbon" target="_blank" class="ml"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#185FA5" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></a> – Maurische Festung mit dem besten Panorama Lisbons · €15 · ~2 Std<div class="tn">Tickets vorab online wegen Wartezeit</div></div></div>
+      <div class="tr2"><div class="tt">13:00</div><div class="tc">Mittagessen in <strong>Alfama</strong> – traditionell + Sardinen<div class="tn">z.B. <strong>Pateo 13</strong>, <strong>Tasca da Esquina</strong> oder <strong>A Baiuca</strong></div></div></div>
+      <div class="tr2"><div class="tt">14:30</div><div class="tc"><strong>Miradouro de Santa Luzia</strong><a href="https://www.google.com/maps/search/?api=1&query=Miradouro+de+Santa+Luzia+Lisbon" target="_blank" class="ml"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#185FA5" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></a> – berühmter Azulejo-Aussichtspunkt · direkt daneben <strong>Portas do Sol</strong><a href="https://www.google.com/maps/search/?api=1&query=Portas+do+Sol+Lisbon" target="_blank" class="ml"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#185FA5" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></a></div></div>
+      <div class="tr2"><div class="tt">15:30</div><div class="tc"><strong>Alfama bummeln</strong> – schmale Gassen, Wäscheleinen, Azulejos. Optional <strong>Museu do Fado</strong><a href="https://www.google.com/maps/search/?api=1&query=Museu+do+Fado+Lisbon" target="_blank" class="ml"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#185FA5" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></a> · €5</div></div>
+      <div class="tr2"><div class="tt">17:00</div><div class="tc"><strong>Miradouro da Senhora do Monte</strong><a href="https://www.google.com/maps/search/?api=1&query=Miradouro+da+Senhora+do+Monte+Lisbon" target="_blank" class="ml"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#185FA5" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></a> – höchster Aussichtspunkt der Stadt · Sonnenuntergang</div></div>
+      <div class="tr2"><div class="tt"><div class="dot"></div>19:30</div><div class="tc"><strong>Fado-Abend</strong> in Alfama – Dinner + Live Fado · ~€40–60 mit Menü<div class="tn"><strong>Tasca do Chico</strong> (kein Reserv., Schlange) · <strong>Mesa de Frades</strong> (kleine Azulejo-Kapelle, reservieren!) · <strong>Clube de Fado</strong> · <strong>Sr. Fado de Alfama</strong></div></div></div>
+    </div>
+    <div class="extras">
+      <div class="ec"><div class="etitle">Tipps</div>
+        <div class="ei">Castelo: Tickets online buchen spart 30 Min Wartezeit</div>
+        <div class="ei">Tram 28: morgens vor 9 Uhr oder am Endpunkt einsteigen für Sitzplatz</div>
+        <div class="ei">Fado: bei den meisten Lokalen reservieren (1–2 Tage vorher)</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAG 3 -->
+  <div class="day-lbl"><span class="day-lbl-n" style="background:#FCE5D8;color:#B5460F">Tag 3</span><span class="day-lbl-t">Belém Tag</span><span class="day-lbl-d">Mi, 04. November</span></div>
+  <div class="dc">
+    <div class="dimg" style="background:#1A2E4A">
+      <img src="https://images.unsplash.com/photo-1549823272-ba31eb81f332?q=80&w=1740&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Belém">
+      <div class="dimg-ov" style="background:linear-gradient(transparent 35%,rgba(26,46,74,0.88))">
+        <div class="dnum-pill"><span class="dnum-n">Tag 3</span><span class="dnum-d">Mi 04.11</span></div>
+        <div class="dimg-title">Belém Tag</div>
+        <div class="dimg-sub">Jerónimos · Pastéis · Torre · MAAT · LX Factory</div>
+      </div>
+    </div>
+    <div class="db">
+      <div class="tr2"><div class="tt">08:30</div><div class="tc">Frühstück + Tram 15E ab Praça da Figueira → Belém<div class="tn">~25 Min · oder Zug ab Cais do Sodré</div></div></div>
+      <div class="tr2"><div class="tt"><div class="dot"></div>09:30</div><div class="tc"><strong>Mosteiro dos Jerónimos</strong><a href="https://www.google.com/maps/search/?api=1&query=Mosteiro+dos+Jeronimos+Lisbon" target="_blank" class="ml"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#185FA5" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></a> – UNESCO Welterbe · manuelinische Architektur · €18 · gleich zur Öffnung wegen Schlange<div class="tn">Mo geschlossen!</div></div></div>
+      <div class="tr2"><div class="tt">11:30</div><div class="tc"><strong>Pastéis de Belém</strong><a href="https://www.google.com/maps/search/?api=1&query=Pasteis+de+Belem+Lisbon" target="_blank" class="ml"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#185FA5" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></a> – Original-Rezept seit 1837. Take-away Schlange, drinnen meist freie Plätze · €1,50/Stück</div></div>
+      <div class="tr2"><div class="tt">12:30</div><div class="tc"><strong>Padrão dos Descobrimentos</strong><a href="https://www.google.com/maps/search/?api=1&query=Padrao+dos+Descobrimentos+Lisbon" target="_blank" class="ml"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#185FA5" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></a> – Entdecker-Denkmal · Aufzug auf die Spitze €10</div></div>
+      <div class="tr2"><div class="tt">13:30</div><div class="tc"><strong>Torre de Belém</strong><a href="https://www.google.com/maps/search/?api=1&query=Torre+de+Belem+Lisbon" target="_blank" class="ml"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#185FA5" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></a> – Wachturm aus dem 16. Jh. · €8 · Zeitslot online buchen</div></div>
+      <div class="tr2"><div class="tt">15:00</div><div class="tc">Mittagessen + Kaffee – z.B. <strong>A Margem</strong> direkt am Wasser oder <strong>Café in Tide</strong></div></div>
+      <div class="tr2"><div class="tt">16:00</div><div class="tc"><strong>MAAT</strong><a href="https://www.google.com/maps/search/?api=1&query=MAAT+Museum+Lisbon" target="_blank" class="ml"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#185FA5" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></a> – Museum für Kunst, Architektur &amp; Technologie · ikonisches geschwungenes Dach (begehbar, kostenlos)</div></div>
+      <div class="tr2"><div class="tt">17:30</div><div class="tc"><strong>LX Factory</strong><a href="https://www.google.com/maps/search/?api=1&query=LX+Factory+Lisbon" target="_blank" class="ml"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#185FA5" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></a> – Hipster-Industriegelände unter der Brücke 25 de Abril · Buchladen <strong>Ler Devagar</strong>, Street Art, Bars<div class="tn">Tram 15 · 5 Min</div></div></div>
+      <div class="tr2"><div class="tt">19:30</div><div class="tc">Abendessen in der LX Factory – <strong>Rio Maravilha</strong> (Rooftop Bar mit Sicht), <strong>A Praça</strong> oder <strong>Cantina LX</strong></div></div>
+    </div>
+    <div class="extras">
+      <div class="ec"><div class="etitle">Tipps</div>
+        <div class="ei">Jerónimos + Torre Kombi-Ticket €25 spart €1</div>
+        <div class="ei">Pastéis: drinnen sitzen ist genauso schnell wie Schlange take-away</div>
+        <div class="ei">Belém: Mo viele Museen geschlossen → Tag wechseln falls nötig</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAG 5 (Abreise) -->
+  <div class="day-lbl"><span class="day-lbl-n" style="background:#FCEBEB;color:#A32D2D">Tag 5</span><span class="day-lbl-t">Abreise · 07:05 Abflug</span><span class="day-lbl-d">Fr, 06. November</span></div>
+  <div class="dc">
+    <div class="dimg" style="background:#8B1A1A">
+      <img src="https://images.unsplash.com/photo-1436491865332-7a61a109cc05?q=80&w=1170&auto=format&fit=crop" alt="Flughafen">
+      <div class="dimg-ov" style="background:linear-gradient(transparent 35%,rgba(139,26,26,0.88))">
+        <div class="dnum-pill"><span class="dnum-n">Tag 5</span><span class="dnum-d">Fr 06.11</span></div>
+        <div class="dimg-title">Abreise · Sehr früher Flug!</div>
+        <div class="dimg-sub">Aufstehen 04:30 · Abflug LIS 07:05</div>
+      </div>
+    </div>
+    <div class="db">
+      <div class="tr2"><div class="tt"><div class="dot"></div>04:30</div><div class="tc"><strong>Aufstehen!</strong> Koffer am Vorabend packen.</div></div>
+      <div class="tr2"><div class="tt">04:45</div><div class="tc"><strong>Express-Check-out</strong> + Uber/Bolt zum Flughafen<div class="tn">~15 Min · ~€10–15 · Metro fährt erst ab 06:30</div></div></div>
+      <div class="tr2"><div class="tt">05:15</div><div class="tc">Ankunft <strong>LIS Terminal 1</strong><a href="https://www.google.com/maps/search/?api=1&query=Lisbon+Airport+Humberto+Delgado" target="_blank" class="ml"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#185FA5" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></a> · Online Check-in vorher gemacht? Direkt zum Gepäck-Schalter</div></div>
+      <div class="tr2"><div class="tt"><div class="dot"></div>06:35</div><div class="tc"><strong>Check-in &amp; Boarding-Schluss – absolute Deadline!</strong></div></div>
+      <div class="tr2"><div class="tt">07:05</div><div class="tc"><strong>Abflug</strong> LIS → BRU · Ankunft ~11:00 (CET)</div></div>
+    </div>
+    <div class="warn" style="margin:0;border-radius:0;border-left:none;border-right:none;border-bottom:none">Uber/Bolt am Vorabend in der App vorbestellen funktioniert nicht – einfach pünktlich um 04:45 anfordern. Backup: Hotel kann Taxi vorbestellen.</div>
+  </div>
+</div>
+
+<!-- SINTRA -->
+<div class="sec" id="s-si">
+  <div class="cbanner">
+    <img src="https://images.unsplash.com/photo-1548689092-7c81eaadd04c?q=80&w=928&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Sintra">
+    <div class="cbanner-ov" style="background:linear-gradient(to bottom,rgba(0,0,0,0.05),rgba(47,80,34,0.78))">
+      <div class="cbanner-title">Sintra</div>
+      <div class="cbanner-sub">05. November · Tagesausflug · 40 Min ab Lisbon</div>
+    </div>
+  </div>
+  <div class="img-grid">
+    <div class="ig"><img src="https://images.unsplash.com/photo-1562195168-c82fea0f0953?q=80&w=774&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Pena Palace"><div class="ig-lbl">Palácio da Pena</div></div>
+    <div class="ig"><img src="https://images.unsplash.com/photo-1697394492565-daa47c160723?q=80&w=870&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Quinta Regaleira"><div class="ig-lbl">Quinta da Regaleira</div></div>
+  </div>
+
+  <div class="day-lbl"><span class="day-lbl-n" style="background:#DCEAD5;color:#2F5022">Tag 4</span><span class="day-lbl-t">Pena Palace, Mauren-Burg &amp; Initiation Well</span><span class="day-lbl-d">Do, 05. November</span></div>
+  <div class="dc">
+    <div class="dimg" style="background:#1F3D1A">
+      <img src="https://plus.unsplash.com/premium_photo-1667223579285-8b0915969b40?q=80&w=774&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Pena">
+      <div class="dimg-ov" style="background:linear-gradient(transparent 35%,rgba(31,61,26,0.88))">
+        <div class="dnum-pill"><span class="dnum-n">Tag 4</span><span class="dnum-d">Do 05.11</span></div>
+        <div class="dimg-title">Sintra Tagesausflug</div>
+        <div class="dimg-sub">Pena · Mouros · Regaleira · Märchenwald</div>
+      </div>
+    </div>
+    <div class="db">
+      <div style="font-size:12px;color:var(--color-text-secondary);padding:8px 10px;background:var(--color-background-secondary);border-radius:var(--border-radius-md);margin-bottom:12px"><strong style="font-weight:500">Wichtig:</strong> Pena Palace Tickets MÜSSEN online vorab gebucht werden (Zeitslot)! parquesdesintra.pt</div>
+      <div class="tr2"><div class="tt">07:30</div><div class="tc">Frühstück im Hotel + früh los</div></div>
+      <div class="tr2"><div class="tt"><div class="dot"></div>08:30</div><div class="tc"><strong>Bahnhof Rossio</strong><a href="https://www.google.com/maps/search/?api=1&query=Rossio+Train+Station+Lisbon" target="_blank" class="ml"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#185FA5" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></a> – Direkt neben dem Hotel! Zug nach Sintra · €2,30/Person · ~40 Min · alle 30 Min</div></div>
+      <div class="tr2"><div class="tt">09:30</div><div class="tc">Ankunft <strong>Sintra</strong> – Bus 434 (Touristenbus) zum Pena Palast · €13,50 Tagesticket</div></div>
+      <div class="hks"><div class="hkn" style="background:#DCEAD5;color:#2F5022">1</div><div><div class="hkt">Palácio da Pena – Märchenschloss · 2 Std<a href="https://www.google.com/maps/search/?api=1&query=Pena+Palace+Sintra" target="_blank" class="ml"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#185FA5" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></a></div><div class="hkd">Bunte Romantik-Burg auf dem Berg · gelb &amp; rot · €20 Park &amp; Palast<br>Innen: 30 Min · Park &amp; Außenterrasse: 1 Std mindestens · oft Nebel im November = magische Stimmung</div></div></div>
+      <div class="hks"><div class="hkn" style="background:#DCEAD5;color:#2F5022">2</div><div><div class="hkt">Castelo dos Mouros – Maurische Burg · 1 Std<a href="https://www.google.com/maps/search/?api=1&query=Castelo+dos+Mouros+Sintra" target="_blank" class="ml"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#185FA5" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></a></div><div class="hkd">Zu Fuß vom Pena (15 Min Spaziergang im Wald) · €12 · Stadtmauern wie eine Mini-Chinesische-Mauer · 360° Blick</div></div></div>
+      <div class="hks"><div class="hkn" style="background:#DCEAD5;color:#2F5022">3</div><div><div class="hkt">Mittagessen in Sintra Vila · 1 Std</div><div class="hkd">Zurück mit Bus 434 ins Dorf. <strong>Travesseiros</strong> probieren bei <strong>Piriquita</strong>! Mittagessen z.B. <strong>Tascantiga</strong> oder <strong>Romaria de Baco</strong></div></div></div>
+      <div class="hks"><div class="hkn" style="background:#DCEAD5;color:#2F5022">4</div><div><div class="hkt">Quinta da Regaleira – Initiation Well · 1,5 Std<a href="https://www.google.com/maps/search/?api=1&query=Quinta+da+Regaleira+Sintra" target="_blank" class="ml"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#185FA5" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></a></div><div class="hkd">Mystische Estate · €15 · der berühmte <strong>Initiation Well</strong> = umgekehrter Turm in die Erde mit Spiraltreppe · Tunnels &amp; Grotten<br>Zu Fuß vom Dorf · 15 Min</div></div></div>
+      <div class="hks"><div class="hkn" style="background:#DCEAD5;color:#2F5022">5</div><div><div class="hkt">Zurück nach Lisbon · ~17:30</div><div class="hkd">Bus zurück zum Bahnhof Sintra · Zug nach Rossio. Ankunft ~18:30</div></div></div>
+      <div class="tr2"><div class="tt">19:30</div><div class="tc"><strong>Letzter Abend in Lisbon</strong> – z.B. <strong>Cervejaria Ramiro</strong><a href="https://www.google.com/maps/search/?api=1&query=Cervejaria+Ramiro+Lisbon" target="_blank" class="ml"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#185FA5" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></a> (legendäre Meeresfrüchte) – ggf. lange Schlange · oder Pink Street für Drinks<div class="tn">Koffer packen für 04:30 Uhr Abreise!</div></div></div>
+    </div>
+    <div class="extras">
+      <div class="ec"><div class="etitle">Tipps</div>
+        <div class="ei">Pena Palace Zeitslot: 10:00 oder 10:30 buchen</div>
+        <div class="ei">Bei Regen: Quinta da Regaleira ist auch innen magisch (Tunnels)</div>
+        <div class="ei">Alternativen wenn Zeit: Cabo da Roca (westlichster Punkt Europas) oder Cascais</div>
+        <div class="ei">Bus 434 fährt im Loop · "Hop on Hop off"-Prinzip</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FOOD -->
+<div class="sec" id="s-food">
+  <div class="cbanner">
+    <img src="https://plus.unsplash.com/premium_photo-1731953243143-c69471ac68c9?q=80&w=774&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Lisbon Food">
+    <div class="cbanner-ov" style="background:linear-gradient(to bottom,rgba(0,0,0,0.05),rgba(181,70,15,0.78))">
+      <div class="cbanner-title">Essen &amp; Trinken</div>
+      <div class="cbanner-sub">Pastéis · Petiscos · Mariscos · Rooftops · Klassiker</div>
+    </div>
+  </div>
+
+  <!-- PASTÉIS -->
+  <div class="fdcat">
+    <div class="fdcat-h" style="background:#FAEEDA;color:#854F0B">🥮 Pastéis &amp; Süßes</div>
+    <div class="fdcard">
+      <div class="fdtop"><div class="fdname">Manteigaria</div><span class="fdtag" style="background:#FAEEDA;color:#854F0B">Stadtzentrum</span></div>
+      <div class="fddesc">Beste Pastéis de Nata in der Innenstadt – frisch alle paar Minuten aus dem Ofen, durch die Glasfront kannst du der Bäckerei zusehen. €1,30/Stück. Mehrere Standorte: Chiado &amp; im Time Out Market.</div>
+      <div class="fdarea">Rua do Loreto 2, Chiado</div>
+      <div class="fdlinks"><a href="https://www.manteigaria.com" target="_blank" class="fdlink">🌐 manteigaria.com</a><a href="https://www.google.com/maps/search/?api=1&query=Manteigaria+Chiado+Lisbon" target="_blank" class="fdlink fdlink-maps">📍 Maps</a></div>
+    </div>
+    <div class="fdcard">
+      <div class="fdtop"><div class="fdname">Pastéis de Belém</div><span class="fdtag" style="background:#FCEBEB;color:#A32D2D">Pflicht</span></div>
+      <div class="fddesc">Das Original seit 1837 – das geheime Mönchs-Rezept der Original-"Pastéis de Belém" (alle anderen heißen "Pastéis de Nata"). Nur 4 Bäcker kennen die Formel. Take-away Schlange ist lang, aber drinnen ist meist Platz.</div>
+      <div class="fdarea">Rua de Belém 84-92, Belém</div>
+      <div class="fdlinks"><a href="https://pasteisdebelem.pt" target="_blank" class="fdlink">🌐 pasteisdebelem.pt</a><a href="https://www.google.com/maps/search/?api=1&query=Pasteis+de+Belem" target="_blank" class="fdlink fdlink-maps">📍 Maps</a></div>
+    </div>
+    <div class="fdcard">
+      <div class="fdtop"><div class="fdname">Confeitaria Nacional</div><span class="fdtag" style="background:#FAEEDA;color:#854F0B">1829</span></div>
+      <div class="fddesc">Älteste Pastelaria Lisbons direkt am Praça da Figueira (2 Min vom Hotel). Königlicher Lieferant des Hofes – probiere den traditionellen <strong style="font-weight:500">Bolo Rei</strong> und Schaufenster-Pastéis.</div>
+      <div class="fdarea">Praça da Figueira 18B</div>
+      <div class="fdlinks"><a href="https://www.confeitarianacional.com" target="_blank" class="fdlink">🌐 confeitarianacional.com</a><a href="https://www.google.com/maps/search/?api=1&query=Confeitaria+Nacional+Lisbon" target="_blank" class="fdlink fdlink-maps">📍 Maps</a></div>
+    </div>
+    <div class="fdcard">
+      <div class="fdtop"><div class="fdname">Casa Portuguesa do Pastel de Bacalhau</div><span class="fdtag" style="background:#FAEEDA;color:#854F0B">Stockfisch</span></div>
+      <div class="fddesc">Stockfisch-Kroketten gefüllt mit Käse aus der Serra da Estrela – serviert mit einem Glas Port-Wein und Live-Orgel im Innenraum. Touristy aber gut für ein schnelles Lisbon-Erlebnis.</div>
+      <div class="fdarea">Rua Augusta 106</div>
+      <div class="fdlinks"><a href="https://pasteldebacalhau.pt" target="_blank" class="fdlink">🌐 pasteldebacalhau.pt</a><a href="https://www.google.com/maps/search/?api=1&query=Casa+Portuguesa+Pastel+Bacalhau+Rua+Augusta" target="_blank" class="fdlink fdlink-maps">📍 Maps</a></div>
+    </div>
+  </div>
+
+  <!-- MARISCOS -->
+  <div class="fdcat">
+    <div class="fdcat-h" style="background:#E1F5EE;color:#0F6E56">🦐 Meeresfrüchte &amp; Fisch</div>
+    <div class="fdcard">
+      <div class="fdtop"><div class="fdname">Cervejaria Ramiro</div><span class="fdtag" style="background:#FCEBEB;color:#A32D2D">Legende</span></div>
+      <div class="fddesc">Seit 1956 die <strong style="font-weight:500">beste Meeresfrüchte-Adresse</strong> Lisbons. Bourdain &amp; Phil Rosenthal haben hier gegessen. Bestelle <strong style="font-weight:500">Gambas al ajillo</strong>, <strong style="font-weight:500">Amêijoas à Bulhão Pato</strong> (Muscheln) und als Dessert das <strong style="font-weight:500">Prego</strong> (Steak-Sandwich) – Tradition! ~€75–100 für 2 Personen.</div>
+      <div class="fdarea">Av. Almirante Reis 1H · Mo geschlossen</div>
+      <div class="fdlinks"><a href="https://www.cervejariaramiro.com" target="_blank" class="fdlink">🌐 cervejariaramiro.com</a><a href="https://www.google.com/maps/search/?api=1&query=Cervejaria+Ramiro+Lisbon" target="_blank" class="fdlink fdlink-maps">📍 Maps</a></div>
+    </div>
+    <div class="fdcard">
+      <div class="fdtop"><div class="fdname">Cervejaria Trindade</div><span class="fdtag" style="background:#E1F5EE;color:#0F6E56">Historisch</span></div>
+      <div class="fddesc">Älteste Brauerei Lisbons (1836) im ehemaligen Mönch-Refektorium mit handbemalten Azulejos an allen Wänden. Klassiker: Steak-Sandwich, Bacalhau, frisches Bier. Mehr Tradition als Innovation, aber das Ambiente ist einmalig.</div>
+      <div class="fdarea">Rua Nova da Trindade 20C, Chiado</div>
+      <div class="fdlinks"><a href="https://www.cervejariatrindade.pt" target="_blank" class="fdlink">🌐 cervejariatrindade.pt</a><a href="https://www.google.com/maps/search/?api=1&query=Cervejaria+Trindade+Lisbon" target="_blank" class="fdlink fdlink-maps">📍 Maps</a></div>
+    </div>
+    <div class="fdcard">
+      <div class="fdtop"><div class="fdname">Sea Me – Peixaria Moderna</div><span class="fdtag" style="background:#E1F5EE;color:#0F6E56">Modern</span></div>
+      <div class="fddesc">Halb Fischmarkt, halb Restaurant – du wählst dein Stück Fisch in der Theke aus, sie grillen es. Auch Sushi/Sashimi und Mariscos. Hipper als Ramiro, etwas teurer.</div>
+      <div class="fdarea">Rua do Loreto 21, Chiado</div>
+      <div class="fdlinks"><a href="https://www.peixariamoderna.com" target="_blank" class="fdlink">🌐 peixariamoderna.com</a><a href="https://www.google.com/maps/search/?api=1&query=Sea+Me+Peixaria+Moderna+Lisbon" target="_blank" class="fdlink fdlink-maps">📍 Maps</a></div>
+    </div>
+  </div>
+
+  <!-- TASCAS -->
+  <div class="fdcat">
+    <div class="fdcat-h" style="background:#FCE5D8;color:#B5460F">🍢 Tascas &amp; Petiscos</div>
+    <div class="fdcard">
+      <div class="fdtop"><div class="fdname">Taberna da Rua das Flores</div><span class="fdtag" style="background:#FCE5D8;color:#B5460F">No-Reserve</span></div>
+      <div class="fddesc">Kleine moderne Tasca von Star-Köchin André Magalhães. Tageskarte auf einer Tafel – wechselt täglich. Kleine Karte, große Wirkung. Komm 18:30 oder warte. Eine der unterschätztesten Adressen Lisbons.</div>
+      <div class="fdarea">Rua das Flores 103, Chiado</div>
+      <div class="fdlinks"><a href="https://www.google.com/maps/search/?api=1&query=Taberna+da+Rua+das+Flores+Lisbon" target="_blank" class="fdlink fdlink-maps">📍 Maps</a></div>
+    </div>
+    <div class="fdcard">
+      <div class="fdtop"><div class="fdname">O Velho Eurico</div><span class="fdtag" style="background:#FCE5D8;color:#B5460F">Alfama</span></div>
+      <div class="fddesc">"Alte" Tasca mit junger Küche – modern interpretierte Klassiker, gepflegte Weine, gute Atmosphäre. Bestelle das berühmte Sandwich aus geschmorter Schweineschulter. Reserve empfohlen.</div>
+      <div class="fdarea">Largo de São Cristóvão 3, Mouraria</div>
+      <div class="fdlinks"><a href="https://www.google.com/maps/search/?api=1&query=O+Velho+Eurico+Lisbon" target="_blank" class="fdlink fdlink-maps">📍 Maps</a></div>
+    </div>
+    <div class="fdcard">
+      <div class="fdtop"><div class="fdname">Zé da Mouraria</div><span class="fdtag" style="background:#FCE5D8;color:#B5460F">Klassisch</span></div>
+      <div class="fddesc">Versteckte Mittagsadresse für <strong style="font-weight:500">Bacalhau à Brás</strong>, große Portionen, Locals dominieren. Nur Mittagessen, kein Abend. Cash bevorzugt. Eine der authentischsten Tascas der Stadt.</div>
+      <div class="fdarea">Rua João do Outeiro 24</div>
+      <div class="fdlinks"><a href="https://www.google.com/maps/search/?api=1&query=Ze+da+Mouraria+Lisbon" target="_blank" class="fdlink fdlink-maps">📍 Maps</a></div>
+    </div>
+    <div class="fdcard">
+      <div class="fdtop"><div class="fdname">Sol e Pesca</div><span class="fdtag" style="background:#FCE5D8;color:#B5460F">Konserven-Bar</span></div>
+      <div class="fddesc">Ehemaliges Angelgeschäft mit Konserven-Konzept: portugiesische Dosenfische (Sardinen, Thunfisch, Stockfisch) elegant serviert mit Brot und Wein. Lebhaft, hipp, an der Pink Street.</div>
+      <div class="fdarea">Rua Nova do Carvalho 44, Cais do Sodré</div>
+      <div class="fdlinks"><a href="https://www.google.com/maps/search/?api=1&query=Sol+e+Pesca+Lisbon" target="_blank" class="fdlink fdlink-maps">📍 Maps</a></div>
+    </div>
+  </div>
+
+  <!-- KLASSIKER -->
+  <div class="fdcat">
+    <div class="fdcat-h" style="background:#EEEDFE;color:#3C3489">🐔 Klassisches Portugal</div>
+    <div class="fdcard">
+      <div class="fdtop"><div class="fdname">Bonjardim "Rei dos Frangos"</div><span class="fdtag" style="background:#EEEDFE;color:#3C3489">Brathuhn</span></div>
+      <div class="fddesc">"König des Brathuhns" seit 1948 – das ikonische portugiesische <strong style="font-weight:500">Frango Assado</strong> (Brathähnchen mit Piri-Piri). Knuspriges Hähnchen, scharfe Soße, Pommes, Bier. Casual, schnell, unsentimental gut.</div>
+      <div class="fdarea">Travessa de Santo Antão 11, Restauradores</div>
+      <div class="fdlinks"><a href="https://www.google.com/maps/search/?api=1&query=Bonjardim+Rei+dos+Frangos+Lisbon" target="_blank" class="fdlink fdlink-maps">📍 Maps</a></div>
+    </div>
+    <div class="fdcard">
+      <div class="fdtop"><div class="fdname">Solar dos Presuntos</div><span class="fdtag" style="background:#EEEDFE;color:#3C3489">Tradition</span></div>
+      <div class="fddesc">Klassisches portugiesisches Restaurant seit 1974 – <strong style="font-weight:500">Presunto</strong> (Schinken), Lamm, Bacalhau, alles vom Feinsten. Familienbetrieb mit Stammgästen seit Generationen. Reserve empfohlen, gehobenes Preisniveau.</div>
+      <div class="fdarea">Rua das Portas de Santo Antão 150</div>
+      <div class="fdlinks"><a href="https://www.solardospresuntos.com" target="_blank" class="fdlink">🌐 solardospresuntos.com</a><a href="https://www.google.com/maps/search/?api=1&query=Solar+dos+Presuntos+Lisbon" target="_blank" class="fdlink fdlink-maps">📍 Maps</a></div>
+    </div>
+    <div class="fdcard">
+      <div class="fdtop"><div class="fdname">Casa do Alentejo</div><span class="fdtag" style="background:#EEEDFE;color:#3C3489">Mauren-Saal</span></div>
+      <div class="fddesc">Restaurant in einem ehemaligen <strong style="font-weight:500">maurischen Palast</strong> mit Innenhof voller Azulejos. Küche aus dem Alentejo: Schweinefleisch mit Muscheln, Brotbrei (Migas), Lammeintopf. Das Ambiente schlägt das Essen.</div>
+      <div class="fdarea">Rua das Portas de Santo Antão 58</div>
+      <div class="fdlinks"><a href="https://www.casadoalentejo.com.pt" target="_blank" class="fdlink">🌐 casadoalentejo.com.pt</a><a href="https://www.google.com/maps/search/?api=1&query=Casa+do+Alentejo+Lisbon" target="_blank" class="fdlink fdlink-maps">📍 Maps</a></div>
+    </div>
+  </div>
+
+  <!-- MODERN/AVILLEZ -->
+  <div class="fdcat">
+    <div class="fdcat-h" style="background:#FBEAF0;color:#993556">✨ Modern &amp; Trendy</div>
+    <div class="fdcard">
+      <div class="fdtop"><div class="fdname">Bairro do Avillez</div><span class="fdtag" style="background:#FBEAF0;color:#993556">Concept</span></div>
+      <div class="fddesc">Star-Koch José Avillez' Konzept-Restaurant: 4 Räume unter einem Dach – Taberna (casual), Páteo (Innenhof), Mercearia (Snacks), Beco (Cabaret-Stil mit Show). Eines der spannendsten Esserlebnisse der Stadt.</div>
+      <div class="fdarea">Rua Nova da Trindade 18, Chiado</div>
+      <div class="fdlinks"><a href="https://bairrodoavillez.pt" target="_blank" class="fdlink">🌐 bairrodoavillez.pt</a><a href="https://www.google.com/maps/search/?api=1&query=Bairro+do+Avillez+Lisbon" target="_blank" class="fdlink fdlink-maps">📍 Maps</a></div>
+    </div>
+    <div class="fdcard">
+      <div class="fdtop"><div class="fdname">A Cevicheria</div><span class="fdtag" style="background:#FBEAF0;color:#993556">Octopus-Decke</span></div>
+      <div class="fddesc">Riesiger Plastik-<strong style="font-weight:500">Oktopus an der Decke</strong> ist das Markenzeichen. Ceviche &amp; peruanisch-portugiesische Fusion. Keine Reservierungen – Schlange ist Standard. Pisco Sour als Aperitiv.</div>
+      <div class="fdarea">Rua Dom Pedro V 129, Príncipe Real</div>
+      <div class="fdlinks"><a href="https://www.google.com/maps/search/?api=1&query=A+Cevicheria+Principe+Real+Lisbon" target="_blank" class="fdlink fdlink-maps">📍 Maps</a></div>
+    </div>
+    <div class="fdcard">
+      <div class="fdtop"><div class="fdname">Belcanto (Avillez)</div><span class="fdtag" style="background:#FCEBEB;color:#A32D2D">2★ Michelin</span></div>
+      <div class="fddesc">Das Flaggschiff von José Avillez – 2 Michelin-Sterne, ~€225/p Tasting-Menü. <strong style="font-weight:500">2–4 Wochen vorher reservieren.</strong> Falls Budget passt: das beste Fine-Dining-Erlebnis Portugals.</div>
+      <div class="fdarea">Rua Serpa Pinto 10A, Chiado</div>
+      <div class="fdlinks"><a href="https://belcanto.pt" target="_blank" class="fdlink">🌐 belcanto.pt</a><a href="https://www.google.com/maps/search/?api=1&query=Belcanto+Lisbon" target="_blank" class="fdlink fdlink-maps">📍 Maps</a></div>
+    </div>
+  </div>
+
+  <!-- ROOFTOPS & BARS -->
+  <div class="fdcat">
+    <div class="fdcat-h" style="background:#DCEAD5;color:#2F5022">🍸 Bars &amp; Rooftops</div>
+    <div class="fdcard">
+      <div class="fdtop"><div class="fdname">Park Bar</div><span class="fdtag" style="background:#DCEAD5;color:#2F5022">Versteckt</span></div>
+      <div class="fddesc">Bar auf dem Dach eines <strong style="font-weight:500">Parkhauses</strong> – Eingang über Aufzug im Calçada do Combro Parking, 6. Stock. Geheimtipp mit Blick auf die Brücke 25 de Abril. Cocktails &amp; DJ-Sets am Wochenende.</div>
+      <div class="fdarea">Calçada do Combro 58, Bairro Alto</div>
+      <div class="fdlinks"><a href="https://www.google.com/maps/search/?api=1&query=Park+Bar+Calcada+Combro+Lisbon" target="_blank" class="fdlink fdlink-maps">📍 Maps</a></div>
+    </div>
+    <div class="fdcard">
+      <div class="fdtop"><div class="fdname">TOPO Chiado</div><span class="fdtag" style="background:#DCEAD5;color:#2F5022">Castelo-Blick</span></div>
+      <div class="fddesc">Rooftop direkt über dem <strong style="font-weight:500">Mercado da Figueira</strong> mit Panorama auf Castelo São Jorge. Tapas-Style Karte, gute Cocktails, perfekt für Sonnenuntergang.</div>
+      <div class="fdarea">Terraços do Carmo, Chiado</div>
+      <div class="fdlinks"><a href="https://www.topo-lisboa.pt" target="_blank" class="fdlink">🌐 topo-lisboa.pt</a><a href="https://www.google.com/maps/search/?api=1&query=TOPO+Chiado+Lisbon" target="_blank" class="fdlink fdlink-maps">📍 Maps</a></div>
+    </div>
+    <div class="fdcard">
+      <div class="fdtop"><div class="fdname">Pensão Amor</div><span class="fdtag" style="background:#DCEAD5;color:#2F5022">Burlesque</span></div>
+      <div class="fddesc">Ehemaliges Bordell, jetzt frech-dekorierte Bar mit roten Vorhängen, Burlesque-Shows und einer Schaukel an der Decke. Direkt an der <strong style="font-weight:500">Pink Street</strong>. Cocktails und Late-Night-Stimmung.</div>
+      <div class="fdarea">Rua do Alecrim 19, Cais do Sodré</div>
+      <div class="fdlinks"><a href="https://pensaoamor.com" target="_blank" class="fdlink">🌐 pensaoamor.com</a><a href="https://www.google.com/maps/search/?api=1&query=Pensao+Amor+Lisbon" target="_blank" class="fdlink fdlink-maps">📍 Maps</a></div>
+    </div>
+    <div class="fdcard">
+      <div class="fdtop"><div class="fdname">A Ginjinha (Espinheira)</div><span class="fdtag" style="background:#FAEEDA;color:#854F0B">€1,50</span></div>
+      <div class="fddesc">Stehtresen am Rossio seit 1840 – <strong style="font-weight:500">Ginjinha</strong> ist Sauerkirsch-Likör, Lisbons traditioneller Schnaps. "Com elas?" (mit Kirschen?) "Sim!" Der ganze Vorgang dauert 2 Minuten und kostet €1,50. Pflichtprogramm.</div>
+      <div class="fdarea">Largo de São Domingos 8, Rossio</div>
+      <div class="fdlinks"><a href="https://www.google.com/maps/search/?api=1&query=A+Ginjinha+Espinheira+Rossio+Lisbon" target="_blank" class="fdlink fdlink-maps">📍 Maps</a></div>
+    </div>
+  </div>
+
+  <!-- CAFÉS -->
+  <div class="fdcat">
+    <div class="fdcat-h" style="background:#E6F1FB;color:#0C447C">☕ Cafés &amp; Frühstück</div>
+    <div class="fdcard">
+      <div class="fdtop"><div class="fdname">Café Nicola</div><span class="fdtag" style="background:#E6F1FB;color:#0C447C">Hotel-Nachbar</span></div>
+      <div class="fddesc">Direkt neben dem Hotel! Historisches Kaffeehaus seit 1929 mit Art Deco Inneneinrichtung. Bica (Espresso) am Tresen wie die Locals: schnell, billig, perfekt zum Tagesstart.</div>
+      <div class="fdarea">Praça D. Pedro IV 24, Rossio</div>
+      <div class="fdlinks"><a href="https://www.google.com/maps/search/?api=1&query=Cafe+Nicola+Rossio+Lisbon" target="_blank" class="fdlink fdlink-maps">📍 Maps</a></div>
+    </div>
+    <div class="fdcard">
+      <div class="fdtop"><div class="fdname">Café A Brasileira</div><span class="fdtag" style="background:#E6F1FB;color:#0C447C">Pessoa</span></div>
+      <div class="fddesc">Lisbons berühmtestes Café (1905) – Treffpunkt der Literaten. Draußen sitzt die Bronze-Statue von <strong style="font-weight:500">Fernando Pessoa</strong> für Selfies. Innen Belle-Époque-Spiegel und Holzvertäfelung.</div>
+      <div class="fdarea">Rua Garrett 120, Chiado</div>
+      <div class="fdlinks"><a href="https://www.google.com/maps/search/?api=1&query=A+Brasileira+Chiado+Lisbon" target="_blank" class="fdlink fdlink-maps">📍 Maps</a></div>
+    </div>
+    <div class="fdcard">
+      <div class="fdtop"><div class="fdname">Hello, Kristof</div><span class="fdtag" style="background:#E6F1FB;color:#0C447C">Skandinavisch</span></div>
+      <div class="fddesc">Skandinavisch inspiriertes Frühstückscafé – avocado toast, Pancakes, Specialty Coffee. Aufenthaltscafé mit Indie-Magazinen. Beliebt, kann morgens Schlange haben.</div>
+      <div class="fdarea">Rua do Poço dos Negros 103, Cais do Sodré</div>
+      <div class="fdlinks"><a href="https://www.hellokristof.com" target="_blank" class="fdlink">🌐 hellokristof.com</a><a href="https://www.google.com/maps/search/?api=1&query=Hello+Kristof+Lisbon" target="_blank" class="fdlink fdlink-maps">📍 Maps</a></div>
+    </div>
+    <div class="fdcard">
+      <div class="fdtop"><div class="fdname">Dear Breakfast</div><span class="fdtag" style="background:#E6F1FB;color:#0C447C">Brunch</span></div>
+      <div class="fddesc">Boutique-Brunchspots mit Eggs Benedict, French Toast, Açaí Bowls. Mehrere Standorte; das in Príncipe Real ist am hübschesten. Perfekt für späten Frühstückstag.</div>
+      <div class="fdarea">Mehrere Standorte · Chiado · Príncipe Real</div>
+      <div class="fdlinks"><a href="https://dearbreakfast.com" target="_blank" class="fdlink">🌐 dearbreakfast.com</a><a href="https://www.google.com/maps/search/?api=1&query=Dear+Breakfast+Lisbon" target="_blank" class="fdlink fdlink-maps">📍 Maps</a></div>
+    </div>
+  </div>
+
+  <!-- MARKETS -->
+  <div class="fdcat">
+    <div class="fdcat-h" style="background:#FCE5D8;color:#B5460F">🍴 Märkte &amp; Foodhalls</div>
+    <div class="fdcard">
+      <div class="fdtop"><div class="fdname">Time Out Market</div><span class="fdtag" style="background:#FCEBEB;color:#A32D2D">Pflicht</span></div>
+      <div class="fddesc">Die <strong style="font-weight:500">erste &amp; bekannteste</strong> Foodhall der Welt: 26 Stände mit Lisbons besten Restaurants und Köchen unter einem Dach. Marlene Vieira, Henrique Sá Pessoa, Manteigaria... Du kannst alles probieren ohne Reservierung. Mittagessen-Pflicht!</div>
+      <div class="fdarea">Av. 24 de Julho 49, Cais do Sodré</div>
+      <div class="fdlinks"><a href="https://www.timeoutmarket.com/lisboa/" target="_blank" class="fdlink">🌐 timeoutmarket.com</a><a href="https://www.google.com/maps/search/?api=1&query=Time+Out+Market+Lisbon" target="_blank" class="fdlink fdlink-maps">📍 Maps</a></div>
+    </div>
+    <div class="fdcard">
+      <div class="fdtop"><div class="fdname">Mercado de Campo de Ourique</div><span class="fdtag" style="background:#FCE5D8;color:#B5460F">Locals</span></div>
+      <div class="fddesc">Kleinerer, lokaler Foodhall – ohne Touristenmassen. Frischer Markt am Morgen, Gastro-Stände abends. Authentischere Atmosphäre als Time Out. Erreichbar mit Tram 28.</div>
+      <div class="fdarea">Rua Coelho da Rocha 104, Campo de Ourique</div>
+      <div class="fdlinks"><a href="https://mercadodecampodeourique.pt" target="_blank" class="fdlink">🌐 mercadodecampodeourique.pt</a><a href="https://www.google.com/maps/search/?api=1&query=Mercado+Campo+de+Ourique+Lisbon" target="_blank" class="fdlink fdlink-maps">📍 Maps</a></div>
+    </div>
+    <div class="fdcard">
+      <div class="fdtop"><div class="fdname">LX Factory (Food Cluster)</div><span class="fdtag" style="background:#FCE5D8;color:#B5460F">Hipster</span></div>
+      <div class="fddesc">Kein klassischer Markt, aber ein ganzes Industriegelände voller Restaurants, Bars und Bäckereien: <strong style="font-weight:500">Rio Maravilha</strong> (Rooftop), <strong style="font-weight:500">A Praça</strong> (Foodhall), <strong style="font-weight:500">Cantina LX</strong> (Klassiker), Landeau Chocolate Cake.</div>
+      <div class="fdarea">Rua Rodrigues Faria 103, Alcântara</div>
+      <div class="fdlinks"><a href="https://lxfactory.com" target="_blank" class="fdlink">🌐 lxfactory.com</a><a href="https://www.google.com/maps/search/?api=1&query=LX+Factory+Lisbon" target="_blank" class="fdlink fdlink-maps">📍 Maps</a></div>
+    </div>
+  </div>
+
+  <!-- FADO HOUSES -->
+  <div class="fdcat">
+    <div class="fdcat-h" style="background:#FCEBEB;color:#A32D2D">🎵 Fado-Häuser</div>
+    <div class="fdcard">
+      <div class="fdtop"><div class="fdname">Mesa de Frades</div><span class="fdtag" style="background:#FCEBEB;color:#A32D2D">Reservieren!</span></div>
+      <div class="fddesc">Winzige <strong style="font-weight:500">Azulejo-Kapelle aus dem 18. Jh.</strong>, nur ~30 Sitzplätze. Authentischster Fado-Abend der Stadt – auch Stammgäste-Sängerinnen kommen vorbei. Menü €60–80/p. Mind. 2 Tage vorher reservieren.</div>
+      <div class="fdarea">Rua dos Remédios 139, Alfama</div>
+      <div class="fdlinks"><a href="https://www.google.com/maps/search/?api=1&query=Mesa+de+Frades+Alfama" target="_blank" class="fdlink fdlink-maps">📍 Maps</a></div>
+    </div>
+    <div class="fdcard">
+      <div class="fdtop"><div class="fdname">Tasca do Chico</div><span class="fdtag" style="background:#FCE5D8;color:#B5460F">No-Reserve</span></div>
+      <div class="fddesc">Casual Fado-Bar wo lokale Sänger jeder Couleur auftreten. Keine Reservierungen – früh kommen (vor 19:00). Petiscos &amp; Bier statt Menü. Authentisch und ungekünstelt.</div>
+      <div class="fdarea">Rua Diário Notícias 39, Bairro Alto</div>
+      <div class="fdlinks"><a href="https://www.google.com/maps/search/?api=1&query=Tasca+do+Chico+Bairro+Alto" target="_blank" class="fdlink fdlink-maps">📍 Maps</a></div>
+    </div>
+    <div class="fdcard">
+      <div class="fdtop"><div class="fdname">Clube de Fado</div><span class="fdtag" style="background:#FCEBEB;color:#A32D2D">Reservieren</span></div>
+      <div class="fddesc">Hochwertiges Fado-Restaurant in Alfama mit professionellen Fadistas und gehobener portugiesischer Küche. Eleganter als Tasca, weniger touristisch als die großen Fado-Häuser.</div>
+      <div class="fdarea">Rua de São João da Praça 86-94, Alfama</div>
+      <div class="fdlinks"><a href="https://www.clube-de-fado.com" target="_blank" class="fdlink">🌐 clube-de-fado.com</a><a href="https://www.google.com/maps/search/?api=1&query=Clube+de+Fado+Alfama" target="_blank" class="fdlink fdlink-maps">📍 Maps</a></div>
+    </div>
+  </div>
+
+  <!-- SINTRA -->
+  <div class="fdcat">
+    <div class="fdcat-h" style="background:#DCEAD5;color:#2F5022">🌳 In Sintra</div>
+    <div class="fdcard">
+      <div class="fdtop"><div class="fdname">Piriquita</div><span class="fdtag" style="background:#DCEAD5;color:#2F5022">Travesseiros</span></div>
+      <div class="fddesc">Sintras berühmteste Pastelaria seit 1862. Probiere <strong style="font-weight:500">Travesseiros</strong> (Kissen-Blätterteig mit Mandelfüllung) und <strong style="font-weight:500">Queijadas de Sintra</strong> (Käsetörtchen). Pflichtstopp.</div>
+      <div class="fdarea">Rua das Padarias 1, Sintra Vila</div>
+      <div class="fdlinks"><a href="https://www.piriquita.pt" target="_blank" class="fdlink">🌐 piriquita.pt</a><a href="https://www.google.com/maps/search/?api=1&query=Piriquita+Sintra" target="_blank" class="fdlink fdlink-maps">📍 Maps</a></div>
+    </div>
+    <div class="fdcard">
+      <div class="fdtop"><div class="fdname">Tascantiga</div><span class="fdtag" style="background:#DCEAD5;color:#2F5022">Petiscos</span></div>
+      <div class="fddesc">Petiscos-Adresse direkt in Sintra Vila – kleine, geteilte Gerichte, gute Karte, lokale Weine. Ideales Mittagessen zwischen Pena und Regaleira.</div>
+      <div class="fdarea">Escadinhas da Fonte da Pipa 4, Sintra</div>
+      <div class="fdlinks"><a href="https://www.google.com/maps/search/?api=1&query=Tascantiga+Sintra" target="_blank" class="fdlink fdlink-maps">📍 Maps</a></div>
+    </div>
+  </div>
+</div>
+
+<!-- TRANSPORT -->
+<div class="sec" id="s-tr">
+  <div class="stitle">Wichtige Verbindungen</div>
+  <div class="trt-wrap">
+    <table class="trt">
+      <thead><tr><th>Strecke</th><th>Mittel</th><th>Zeit</th><th>Preis</th></tr></thead>
+      <tbody>
+        <tr><td>Flughafen → Rossio</td><td>Aerobus 1 / Metro</td><td>30–35 Min</td><td>€4 / €1,80</td></tr>
+        <tr><td>Flughafen → Rossio</td><td>Uber / Bolt</td><td>15 Min</td><td>~€10–15</td></tr>
+        <tr><td>Rossio → Belém</td><td>Tram 15E</td><td>25 Min</td><td>€3</td></tr>
+        <tr><td>Rossio → Belém</td><td>Zug ab Cais Sodré</td><td>10 Min</td><td>€1,80</td></tr>
+        <tr class="hrow"><td><strong style="font-weight:500">Rossio → Sintra</strong></td><td><strong style="font-weight:500">Zug · alle 30 Min</strong></td><td><strong style="font-weight:500">~40 Min</strong></td><td><strong style="font-weight:500">€2,30</strong></td></tr>
+        <tr><td>In Sintra: Bus 434</td><td>Touristen-Bus</td><td>Loop</td><td>€13,50</td></tr>
+        <tr class="hrow"><td><strong style="font-weight:500">Hotel → Flughafen (06.11)</strong></td><td><strong style="font-weight:500">Uber · 04:45 Uhr</strong></td><td><strong style="font-weight:500">15 Min</strong></td><td><strong style="font-weight:500">~€15</strong></td></tr>
+        <tr><td>Tram 28 (Tour)</td><td>Sé → Estrela</td><td>~40 Min</td><td>€3</td></tr>
+        <tr><td>Elevador da Glória</td><td>Standseilbahn</td><td>3 Min</td><td>€4 (mit Viva: €1,35)</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="warn" style="margin-top:8px"><strong style="font-weight:500">Viva Viagem Card:</strong> €0,50 Karte + €1,80 pro Fahrt (Metro/Bus/Tram/Aufzug). Oder <strong>Zapping</strong> aufladen → günstiger pro Fahrt (€1,35). 24h-Ticket: €6,80.</div>
+
+  <div class="stitle">Packliste</div>
+  <div id="pack-list" style="border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);overflow:hidden;margin-bottom:24px"></div>
+
+  <div class="stitle">Wichtige portugiesische Sätze</div>
+  <div style="border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);overflow:hidden">
+    <div style="display:grid;grid-template-columns:1fr 1fr 1fr;background:var(--color-background-secondary);border-bottom:1px solid var(--color-border-secondary)">
+      <div style="padding:7px 10px;font-size:10px;font-weight:500;color:var(--color-text-secondary)">Deutsch</div>
+      <div style="padding:7px 10px;font-size:10px;font-weight:500;color:var(--color-text-secondary)">Portugiesisch</div>
+      <div style="padding:7px 10px;font-size:10px;font-weight:500;color:var(--color-text-secondary)">Aussprache</div>
+    </div>
+    <div id="phrases"></div>
+  </div>
+</div>
+
+</div>
+
+<script>
+var tabs=document.querySelectorAll('.tab');
+var secs=document.querySelectorAll('.sec');
+tabs.forEach(function(t){
+  t.addEventListener('click',function(){
+    tabs.forEach(function(x){x.classList.remove('on')});
+    secs.forEach(function(x){x.classList.remove('on')});
+    t.classList.add('on');
+    document.getElementById('s-'+t.dataset.t).classList.add('on');
+    window.scrollTo({top:0,behavior:'smooth'});
+  });
+});
+
+// App Icon generieren - Lisbon Theme: Tram + Tile pattern
+(function(){
+  var c=document.createElement('canvas');
+  c.width=180;c.height=180;
+  var x=c.getContext('2d');
+
+  // Hintergrund Terrakotta
+  x.fillStyle='#C9412B';
+  x.fillRect(0,0,180,180);
+
+  // Azulejo-style Kreis im Hintergrund
+  x.fillStyle='rgba(255,255,255,0.12)';
+  x.beginPath();x.arc(90,90,75,0,Math.PI*2);x.fill();
+
+  // Tram Karosserie - gelb/weiß
+  x.fillStyle='#fff';
+  // Tram Body
+  x.fillRect(38,68,104,52);
+  // Roof - leicht gewölbt
+  x.fillStyle='#FFD75A';
+  x.fillRect(34,60,112,12);
+  // Windows
+  x.fillStyle='#C9412B';
+  x.fillRect(44,76,20,18);
+  x.fillRect(70,76,20,18);
+  x.fillRect(96,76,20,18);
+  x.fillRect(122,76,12,18);
+  // Door darker
+  x.fillStyle='#A12F1B';
+  x.fillRect(64,98,18,22);
+  // Wheels
+  x.fillStyle='#2A1810';
+  x.beginPath();x.arc(56,124,8,0,Math.PI*2);x.fill();
+  x.beginPath();x.arc(124,124,8,0,Math.PI*2);x.fill();
+  // Rails
+  x.fillStyle='rgba(255,255,255,0.4)';
+  x.fillRect(20,134,140,2);
+  // Tram number "28"
+  x.fillStyle='#C9412B';
+  x.font='bold 11px sans-serif';
+  x.textAlign='center';
+  x.fillText('28',128,72);
+
+  // Text "LISBON 2026"
+  x.fillStyle='rgba(255,255,255,0.9)';
+  x.font='bold 13px sans-serif';
+  x.textAlign='center';
+  x.fillText('LISBON 2026',90,166);
+
+  var lnk=document.createElement('link');
+  lnk.rel='apple-touch-icon';
+  lnk.href=c.toDataURL('image/png');
+  document.head.appendChild(lnk);
+
+  var fav=document.createElement('link');
+  fav.rel='icon';fav.type='image/png';
+  fav.href=c.toDataURL('image/png');
+  document.head.appendChild(fav);
+})();
+
+var packData=[
+  {cat:"Dokumente & Geld",items:["Personalausweis (gültig!)","Flugtickets ausdrucken / digital","Hotelbestätigung","Reiseversicherung","Kreditkarte & Bargeld (€100 in kleinen Scheinen)","Notfallnummern notiert","Pena Palace Tickets ausgedruckt"]},
+  {cat:"Technik",items:["Handy + Ladekabel","Powerbank","EU-Adapter (Belgien Typ E → Portugal Typ F – meist kompatibel)","Kopfhörer","Kamera + Ladekabel"]},
+  {cat:"Kleidung (November: 12–18°C, regnerisch)",items:["Wasserdichte Jacke / Regenjacke","Pullover / Fleece","Lange Hosen (3)","Langarm-Shirts (3–4)","T-Shirts (2)","Bequeme rutschfeste Schuhe (Kopfsteinpflaster + Hügel!)","Schal & dünne Mütze für Abend","Socken (warm)","Unterwäsche (4–5)"]},
+  {cat:"Hygiene & Gesundheit",items:["Sonnencreme (auch bei 18°C nötig)","Schmerzmittel / Reiseapotheke","Pflaster (viel Laufen!)","Feuchttücher","Persönliche Medikamente"]},
+  {cat:"Praktisches",items:["Kompakter Regenschirm","Tagesrucksack","Wiederverwendbare Tasche","Wasserflasche","Augenmaske / Ohrstöpsel","Gürteltasche / Anti-Diebstahl-Tasche (Tram 28!)"]}
+];
+var phraseData=[
+  ["Hallo / Guten Tag","Olá / Bom dia","O-LAH / bong DEE-ah"],
+  ["Danke (Mann sagt)","Obrigado","oh-bree-GAH-doo"],
+  ["Danke (Frau sagt)","Obrigada","oh-bree-GAH-dah"],
+  ["Bitte","Por favor","poor fa-VOR"],
+  ["Entschuldigung","Desculpe","desh-KOOL-peh"],
+  ["Spreche kein Portugiesisch","Não falo português","nown FAH-loo poor-too-GESH"],
+  ["Sprechen Sie Englisch?","Fala inglês?","FAH-lah eeng-GLESH"],
+  ["Wo ist...?","Onde fica...?","ON-deh FEE-kah"],
+  ["Wie viel kostet das?","Quanto custa?","KWAN-too KOOSH-tah"],
+  ["Lecker!","Está delicioso!","esh-TAH deh-lee-see-OH-zoo"],
+  ["Die Rechnung bitte","A conta, por favor","ah KON-tah"],
+  ["Ein Bier bitte","Uma cerveja, por favor","OO-mah ser-VAY-zhah"],
+  ["Ein Espresso (Bica)","Uma bica","OO-mah BEE-kah"],
+  ["Bahnhof","Estação","esh-tah-SOWN"],
+  ["Toilette","Casa de banho","KAH-zah deh BAH-nyoo"],
+  ["Hilfe!","Ajuda!","ah-ZHOO-dah"],
+  ["Guten Morgen","Bom dia","bong DEE-ah"],
+  ["Guten Abend","Boa noite","BOH-ah NOY-teh"],
+  ["Prost!","Saúde!","sah-OO-deh"],
+  ["Guten Appetit","Bom apetite","bong ah-peh-TEE-teh"],
+  ["Ich hätte gerne...","Queria...","keh-REE-ah"]
+];
+
+var checks={};
+var total=0;
+packData.forEach(function(c){total+=c.items.length});
+
+function render(){
+  var done=Object.keys(checks).filter(function(k){return checks[k]}).length;
+  var pct=Math.round(done/total*100);
+  var html='<div class="pack-prog"><span style="font-size:12px;color:var(--color-text-secondary);white-space:nowrap">'+done+' / '+total+'</span><div class="pack-bar-bg"><div class="pack-bar-fill" style="width:'+pct+'%"></div></div><span style="font-size:12px;font-weight:500;color:#1D9E75;white-space:nowrap">'+pct+'%</span></div>';
+  packData.forEach(function(cat){
+    html+='<div class="pack-cat">'+cat.cat+'</div>';
+    cat.items.forEach(function(item,i){
+      var id=cat.cat+i;
+      var d=checks[id]?'done':'';
+      html+='<div class="pack-item" onclick="toggle(\''+id+'\')">'
+        +'<div class="pack-cb '+d+'" id="cb_'+id+'"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div>'
+        +'<div class="pack-text '+d+'" id="pt_'+id+'">'+item+'</div>'
+        +'</div>';
+    });
+  });
+  document.getElementById('pack-list').innerHTML=html;
+}
+window.toggle=function(id){checks[id]=!checks[id];render();};
+
+var ph='';
+phraseData.forEach(function(r){
+  ph+='<div class="phrase-row"><div>'+r[0]+'</div><div>'+r[1]+'</div><div>'+r[2]+'</div></div>';
+});
+document.getElementById('phrases').innerHTML=ph;
+render();
+</script>
